@@ -1,4 +1,4 @@
-const BASE_URL = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies";
+const BASE_URL = "https://api.exchangerate-api.com/v4/latest/";
 const dropdowns = document.querySelectorAll(".dropdown select");
 const btn = document.querySelector("form button");
 const fromcurr = document.querySelector(".from select");
@@ -38,11 +38,10 @@ const updateExchangeRate = async () =>{
     amount.value = "1";
    }
    //console.log(fromcurr.value,tocurr.value);
-   const URL = `${BASE_URL}/${fromcurr.value.toLowerCase()}.json`;
+   const URL = `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${fromcurr.value.toLowerCase()}.json`;
    let response = await fetch(URL);
    let data = await response.json();
    let rate = data[fromcurr.value.toLowerCase()][tocurr.value.toLowerCase()];
-   
 
    let finalAmount = amtVal * rate;
    msg.innerText = `${amtVal} ${fromcurr.value} = ${finalAmount} ${tocurr.value}`;
